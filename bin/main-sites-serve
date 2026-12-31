@@ -1,0 +1,5 @@
+#!/bin/sh
+# Run main-sites (loopback) with its log in data/.
+D="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "$D/data"
+exec /usr/bin/python3 "$D/server.py" >> "$D/data/serve.log" 2>&1

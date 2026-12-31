@@ -1,0 +1,27 @@
+{
+  "title": "home-server",
+  "services": [
+    {
+      "id": "notes",
+      "name": "Notes",
+      "category": "Documents",
+      "description": "Quick notes and lists",
+      "url": "http://127.0.0.1:3000/"
+    },
+    {
+      "id": "photos",
+      "name": "Photos",
+      "category": "Home",
+      "description": "Family photo library",
+      "url": "http://127.0.0.1:3001/",
+      "preview_url": "http://127.0.0.1:3001/login"
+    },
+    {
+      "id": "python-docs",
+      "name": "Python docs",
+      "category": "Documents",
+      "description": "The official Python documentation",
+      "url": "https://docs.python.org/3/"
+    }
+  ]
+}

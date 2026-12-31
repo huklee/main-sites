@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>main-sites</title>
+<style>
+:root{--wall:linear-gradient(160deg,#cfe3f5 0%,#e8dff3 45%,#f6e3d6 100%);--fg:#15191c;--muted:#5d666d;--glass:rgba(255,255,255,.55);--line:rgba(0,0,0,.08);
+  --up:#2fb36b;--warn:#e0a31f;--down:#e5484d;--c1:#2f6fd6;--c2:#7b4fd1;--c3:#13897a;--c4:#c27a12;--c5:#c2417a;--c6:#3a8a2e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--wall:linear-gradient(160deg,#16222e 0%,#21192d 50%,#2a1d18 100%);--fg:#f1f3f4;--muted:#a3abb2;--glass:rgba(30,34,38,.55);--line:rgba(255,255,255,.1);color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--wall) fixed;color:var(--fg);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;gap:8px;margin:0 6px 18px}
+h1{font-size:15px;font-weight:600;margin:0}
+.sum{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.gap{flex:1}
+button{font:inherit;font-size:12px;color:var(--fg);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;backdrop-filter:blur(12px)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+/* iOS home screen: 4 icons a row on a phone, a little more on wider screens */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px}
+@media (min-width:520px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--fg);min-width:0}
+.icon{position:relative;width:62px;height:62px;border-radius:15px;overflow:hidden;background:var(--cat);box-shadow:0 2px 8px rgba(0,0,0,.18);
+  display:grid;place-items:center;color:#fff;font-size:26px;font-weight:600;transition:transform .12s}
+.app:active .icon{transform:scale(.92)}
+.icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.badge{position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:var(--down)}
+.badge.local{background:var(--warn)}
+.app.off .icon{filter:grayscale(1) opacity(.55)}
+.name{font-size:11.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px rgba(255,255,255,.4)}
+@media (prefers-color-scheme:dark){.name{text-shadow:0 1px 2px rgba(0,0,0,.5)}}
+.wrapicon{position:relative}
+/* details: the long descriptions, folded away like a widget at the bottom */
+details{margin-top:26px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:4px 14px;backdrop-filter:blur(14px)}
+summary{cursor:pointer;padding:10px 0;font-size:13px;color:var(--muted);list-style:none}
+summary::-webkit-details-marker{display:none}
+.row{display:grid;grid-template-columns:10px minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px}
+.row .d{width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--up)}
+.row .d.down{background:var(--down)}.row .d.local{background:var(--warn)}.row .d.unk{background:var(--muted)}
+.row b{font-weight:600}.row span{color:var(--muted)}
+/* favorites: saved pages at the bottom */
+.favs{margin-top:14px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:4px 14px 8px;backdrop-filter:blur(14px)}
+.favs header{margin:8px 0 6px}
+.favs h2{font-size:13px;font-weight:600;margin:0;color:var(--muted)}
+.fav{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.fav a{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none}
+.fav .th{flex:none;width:44px;height:44px;border-radius:9px;object-fit:cover;background:var(--line);display:grid;place-items:center;font-size:18px;color:var(--muted)}
+.fav .tx{min-width:0;display:flex;flex-direction:column}
+.fav .tx b,.fav .tx small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fav .tx b{font-weight:600}.fav .tx small{color:var(--muted);font-size:11.5px}
+.fav button{padding:2px 8px;color:var(--muted)}
+.tag{flex:none;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin-right:6px;color:#fff;background:var(--c3);vertical-align:1px}
+.tag.file{background:var(--c4)}.tag.tailnet{background:var(--c2)}
+.favs .empty{color:var(--muted);font-size:12px;padding:6px 0}
+@media (prefers-reduced-motion:reduce){.icon{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1 id="host">main-sites</h1><span class="sum" id="sum"></span><span class="gap"></span><button id="refresh" type="button">다시 확인</button></header>
+  <main class="grid" id="grid" aria-label="서비스"></main>
+  <details><summary>서비스 설명과 상태</summary><div id="rows"></div></details>
+  <section class="favs" aria-label="즐겨찾기">
+    <header><h2>즐겨찾기</h2><span class="gap"></span><button id="fav-add" type="button">+ 추가</button><button id="fav-clip" type="button">📋 클립보드</button></header>
+    <div id="favs"></div>
+  </section>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ago = (iso) => { if (!iso) return '-'; const s = (Date.now() - new Date(iso.replace(/(\d{2})(\d{2})$/, '$1:$2'))) / 1000; return s < 90 ? '방금' : s < 3600 ? `${Math.round(s / 60)}분 전` : `${Math.round(s / 3600)}시간 전`; };
+// one colour per category (the icon's fallback background), in order of first appearance
+const COLORS = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'];
+const cats = [];
+const catColor = (c) => { if (!cats.includes(c)) cats.push(c); return COLORS[cats.indexOf(c) % COLORS.length]; };
+function app(s, st, shotAt) {
+  const local = !!s.local_only, up = st && st.ok, openable = up && !local;
+  // the page's own screenshot is its icon; until one exists, the first letter on the category colour
+  const face = shotAt ? `<img loading="lazy" alt="" src="/preview/${esc(s.id)}?t=${encodeURIComponent(shotAt)}">` : esc([...s.name][0]);
+  const badge = st && !up ? '<span class="badge" aria-hidden="true"></span>' : local ? '<span class="badge local" aria-hidden="true"></span>' : '';
+  const label = `${s.name}${st && !up ? ' (응답 없음)' : ''}`;
+  const inner = `<span class="wrapicon"><span class="icon" style="--cat:${catColor(s.category)}">${face}</span>${badge}</span><span class="name">${esc(s.name)}</span>`;
+  return openable || !st
+    ? `<a class="app" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.description)}" aria-label="${esc(label)}">${inner}</a>`
+    : `<div class="app off" title="${esc(st && st.error || s.note || '')}" aria-label="${esc(label)}">${inner}</div>`;
+}
+function row(s, st) {
+  const cls = !st ? 'unk' : st.ok ? (s.local_only ? 'local' : '') : 'down';
+  const state = !st ? '확인 중' : st.ok ? `정상 ${st.ms} ms` : (st.error || '응답 없음');
+  return `<div class="row"><i class="d ${cls}" aria-hidden="true"></i><div><b>${esc(s.name)}</b> <span>${esc(s.category)} · ${esc(state)}</span><br>${esc(s.description)}</div></div>`;
+}
+async function load() {
+  const d = await (await fetch('/api/services', { cache: 'no-store' })).json();
+  $('#host').textContent = document.title = d.title;
+  $('#grid').innerHTML = d.services.map((s) => app(s, d.status[s.id], d.previews[s.id])).join('');
+  $('#rows').innerHTML = d.services.map((s) => row(s, d.status[s.id])).join('');
+  const st = Object.values(d.status), upN = st.filter((x) => x.ok).length;
+  $('#sum').textContent = st.length ? `${upN}/${d.services.length} 정상 · ${ago(d.checked_at)}` : '확인 중…';
+}
+$('#refresh').onclick = async () => {
+  $('#refresh').disabled = true;
+  await fetch('/api/refresh', { method: 'POST', headers: { 'X-Main-Sites': '1' } });
+  setTimeout(() => { load(); $('#refresh').disabled = false; }, 4000);
+};
+// favorites live on the server (data/favorites.json) so every device sees the same list
+let favs = [];
+const host = (u) => { try { return new URL(u).host; } catch { return ''; } };
+const isFile = (u) => u.startsWith('file:');
+// tag from the address: local file, this tailnet (MagicDNS name or 100.64/10 address), or the open web
+const kind = (u) => isFile(u) ? 'file' : /\.ts\.net$|\.huklee$|^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(host(u).replace(/:\d+$/, '')) ? 'tailnet' : 'website';
+const favTitle = (f) => f.title || (f.meta && f.meta.title) || f.url;
+function fav(f, i) {
+  const m = f.meta || {}, title = favTitle(f);
+  const th = m.image ? `<img class="th" loading="lazy" alt="" src="${esc(m.image)}" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'th',textContent:'🔗'}))">`
+    : `<span class="th" aria-hidden="true">${isFile(f.url) ? '📄' : '🔗'}</span>`;
+  // browsers refuse to open file:// from a web page, so a click copies the path instead
+  const sub = isFile(f.url) ? '클릭하면 경로 복사 · ' + decodeURI(f.url.replace(/^file:\/\//, '')) : (m.desc || host(f.url));
+  return `<div class="fav"><a href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.url)}" ${isFile(f.url) ? `data-copy="${esc(f.url)}"` : ''}>${th}<span class="tx"><b><span class="tag ${kind(f.url)}">${kind(f.url)}</span>${esc(title)}</b><small>${esc(sub)}</small></span></a><button type="button" data-edit="${i}" aria-label="${esc(title)} 이름 수정">✎</button><button type="button" data-del="${i}" aria-label="${esc(title)} 삭제">×</button></div>`;
+}
+function drawFavs() {
+  $('#favs').innerHTML = favs.length ? favs.map(fav).join('') : '<div class="empty">아직 없어요. + 추가 또는 📋 클립보드로 넣으세요.</div>';
+}
+async function saveFavs(next) {
+  const r = await fetch('/api/favorites', { method: 'POST', headers: { 'X-Main-Sites': '1', 'Content-Type': 'application/json' }, body: JSON.stringify(next) });
+  if (!r.ok) return alert('저장 실패: ' + ((await r.json()).error || r.status));
+  favs = await r.json(); drawFavs();
+}
+// a bare "/Users/…" path is a local file; anything without a scheme is a web address
+const normUrl = (t) => { t = (t || '').trim(); if (!t) return ''; if (/^(https?|file):\/\//i.test(t)) return t; return t.startsWith('/') ? 'file://' + encodeURI(t) : 'https://' + t; };
+async function addFav(url, title) {
+  url = normUrl(url);
+  if (!url) return;
+  if (favs.some((f) => f.url === url)) return alert('이미 즐겨찾기에 있어요.');
+  const btns = [$('#fav-add'), $('#fav-clip')];
+  btns.forEach((b) => { b.disabled = true; });
+  $('#fav-clip').textContent = '미리보기 가져오는 중…';
+  try { await saveFavs([...favs, { url, title: (title || '').trim() }]); } // empty title: use the page's own
+  finally { btns.forEach((b) => { b.disabled = false; }); $('#fav-clip').textContent = '📋 클립보드'; }
+}
+$('#fav-add').onclick = () => { const url = prompt('주소 (URL)'); if (url) addFav(url, prompt('제목 (비우면 페이지 제목 자동)') ?? ''); };
+$('#fav-clip').onclick = async () => {
+  let t;
+  try { t = (await navigator.clipboard.readText()).trim(); } catch { return alert('클립보드를 읽을 수 없어요 (권한 확인).'); }
+  if (!/^((https?:\/\/)?[^\s/]+\.[^\s]+|file:\/\/\S+|\/\S+)$/i.test(t)) return alert('클립보드에 주소나 파일 경로가 없어요: ' + t.slice(0, 80));
+  const title = prompt(`제목 (비우면 페이지 제목 자동)\n${t.slice(0, 120)}`);
+  if (title !== null) addFav(t, title); // Cancel = don't add
+};
+$('#favs').onclick = (e) => {
+  const copy = e.target.closest('[data-copy]');
+  if (copy) { e.preventDefault(); navigator.clipboard.writeText(decodeURI(copy.dataset.copy.replace(/^file:\/\//, ''))).then(() => alert('경로를 복사했어요.')); return; }
+  const ei = e.target.dataset.edit;
+  if (ei !== undefined) {
+    const t = prompt('제목 수정 (비우면 페이지 제목 자동)', favs[ei].title || favTitle(favs[ei]));
+    if (t !== null) saveFavs(favs.map((f, j) => (j === +ei ? { ...f, title: t.trim() } : f)));
+    return;
+  }
+  const i = e.target.dataset.del;
+  if (i !== undefined && confirm(`'${favTitle(favs[i])}' 삭제할까요?`)) saveFavs(favs.filter((_, j) => j !== +i));
+};
+fetch('/api/favorites', { cache: 'no-store' }).then((r) => r.json()).then((d) => { favs = d; drawFavs(); });
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>
