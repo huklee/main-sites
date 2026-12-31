@@ -1,6 +1,6 @@
 <div align="center">
   <h1>main-sites</h1>
-  <p><strong>A list of your local services in, one home page with live status out.</strong><br>You list the services; the server checks them and takes the pictures.</p>
+  <p><strong>Your localhost deserves a home screen.</strong><br>Every service you run, one tap away, with a red dot on the ones that died.</p>
   <p>
     <img src="https://img.shields.io/badge/platform-macOS-lightgrey?style=flat" alt="Platform: macOS">
     <img src="https://img.shields.io/badge/Python-3.9-3776AB?style=flat&logo=python&logoColor=white" alt="Python 3.9">
@@ -18,7 +18,9 @@
   </p>
 </div>
 
-main-sites shows every web service on your Mac as an icon on one page, like a phone's home screen. It opens each address every minute, so a stopped server or a bad certificate shows up before you click. Each icon is a recent screenshot of the service itself.
+Was the wiki on port 8453 or 8454? And is it even running?
+
+main-sites turns the pile of web services on your Mac into a page that looks like a phone's home screen. It knocks on every door once a minute, so you find out a server is down before you click it. You never pick an icon either: each one is a recent screenshot of the service itself.
 
 <p align="center">
   <img src="docs/screenshots/main.webp" width="100%" alt="Home page with nine service icons, one of them marked as down, and a list of favorites">
@@ -29,16 +31,16 @@ main-sites shows every web service on your Mac as an icon on one page, like a ph
 
 ## Features
 
-- **Icon grid**: every service on one page, with a layout that fits phones.
-- **Live status**: a real request to each address every 60 seconds, with certificates checked.
-- **Automatic icons**: a new screenshot of each running service every 30 minutes.
-- **Details on demand**: descriptions, response times and errors in a folded list.
-- **Shared favorites**: save web pages or file paths once and see them on every device.
-- **No packages to install**: one Python file that uses only the standard library.
+- **Forget the port numbers**: every service is an icon on one page, on your desktop or your phone.
+- **Spot the dead ones**: a real request to each address every 60 seconds, certificates included. No answer, red dot.
+- **Icons that draw themselves**: a new screenshot of each running service every 30 minutes.
+- **The details, when you want them**: descriptions, response times and errors wait in a folded list.
+- **Save once, see everywhere**: favorite web pages and file paths show up on every device.
+- **Nothing to `pip install`**: one Python file and the standard library.
 
 ## Screenshots
 
-**Open the page on a phone, and unfold the list to see each service's status**
+**Your home server, in your pocket: tap an icon, or unfold the list to see how everyone is doing**
 
 <img src="docs/screenshots/phones.webp" width="100%" alt="Two phone-width views: icons with favorites, and the unfolded list of descriptions and response times">
 
